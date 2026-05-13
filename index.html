@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="text-align:center; font-family:Arial">
+
+<img src="Restaurant Fotos für Apps/Screenshot 2026-05-05 160306.png" width="750"
+
+<h1></h1>
+
+<button onclick="changeLanguage('DE')">Deutsch</button>
+<button onclick="changeLanguage('GB')">English</button> 
+<button onclick="changeLanguage('ES')">Spanisch</button>
+<button onclick="changeLanguage('SA')">Arabisch</button>
+<button onclick="changeLanguage('TH')">Thailändisch</button>
+<div id="google_translate_element"></div>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    {pageLanguage: 'de'},
+    'google_translate_element'
+  );
+}
+</script>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<h1>🍔 Restaurant Menu</h1>
+
+<form>
+
+<div class="menu">
+
+ <div class="card">
+    <img src="Restaurant Fotos für Apps/IMG-20260202-WA0030.jpg" width="300">
+    <h3>Granola Fruchte Bowl</h3>
+    <h2>Joghurt, Granola, frische Beeren, Papaya & Orange</h3>   
+    <p>10.90 €</p>
+    <button onclick="addToCart('Granola Fruchte Bowl', 10.90)">Hinzufügen</button>     
+</div>
+
+ <div class="card">
+    <img src="Restaurant Fotos für Apps/IMG-20260202-WA0032.jpg" width="300">
+    <h3>King Prawns</h3>
+    <h2>Gegrillte Riesengarnelen mit Cocktailsauce & frischem Salat</h3>
+    <p>22.50 €</p>
+    <button onclick="addToCart('King Prawns', 22.50)">Hinzufügen</button>
+</div>
+
+<div class="card">
+    <img src="Restaurant Fotos für Apps/IMG-20260202-WA0033.jpg" width="300">
+    <h3>Teriyaki Salmon</h3>
+    <h2>Gegrillter Lachs mit Teriyaki-Glasur, Reis & Brokkoli</h3>
+    <p>18.90 €</p>
+    <button onclick="addToCart('Teriyaki Salmon', 18.90)">Hinzufügen</button>
+</div>
+
+<div class="card">
+    <img src="Restaurant Fotos für Apps/IMG-20260202-WA0020.jpg" width="300">
+     <h3>Avocado Toast · Bacon</h3> 
+     <h2>Sauerteigbrot, Avocadocreme, knuspriger Bacon & Spiegelei</h3>  
+    <p>14.50 €</p>
+    <button onclick="addToCart('Teriyaki Salmon', 18.90)">Hinzufügen</button>
+</div>
+
+<div class="card">
+    <img src="Restaurant Fotos für Apps/IMG-20260202-WA0021.jpg" width="300">
+    <h3>Avocado Toast · Lachs</h3>
+    <h2>Sauerteigbrot, Avocadocreme, Räucherlachs & pochiertes Ei</h3>
+    <p>15.90 €</p>
+    <button onclick="addToCart('Avocado Toast · Lachs', 15.90)">Hinzufügen</button>
+</div>
+
+<div class="card">
+    <img src="Restaurant Fotos für Apps/IMG-20260202-WA0025.jpg" width="300">
+    <h3>Salmon Eggs Benedict</h3>
+    <h2>Pochiertes Ei & Räucherlachs auf Avocadocreme, Hollandaise</h3>
+    <p>16.50 €</p>
+    <button onclick="addToCart('Salmon Eggs Benedict', 16.50)">Hinzufügen</button>
+</div>
+
+<div class="card">
+    <img src="Restaurant Fotos für Apps/Screenshot 2026-05-05 160008.png" width="300">
+    <h3>Calamari Salat</h3>
+    <h2>Zarte Tintenfischringe mit buntem Gemüse & Kräuterdressin</h3>
+    <p>16.50 €</p>
+    <button onclick="addToCart('Calamari Salat', 16.50)">Hinzufügen</button>
+</div>
+
+</div>
+
+<hr>
+
+<h2>Warenkorb</h2>
+<div id="cart"></div>
+
+<h3>Gesamt: <span id="total">0</span> €</h3>
+
+<input type="radio" name="option"> Eat in
+<input type="radio" name="option"> Take away
+
+<h3>
+  <input type="checkbox" id="discount">
+  Mitarbeiter Rabatt (10%)
+</h3>
+
+<br><br>
+<div class="box">
+
+<!-- PAYMENT BOX -->
+<div class="box">
+
+    <h1>🛒 Bestellung</h1>
+
+    <h3>Zahlungsmethode 💳</h3>
+
+    <select>
+
+        <option>Kreditkarte</option>
+
+        <option>PayPal</option>
+
+        <option>Apple Pay</option>
+
+        <option>Google Pay</option>
+
+        <option>Barzahlung</option>
+
+    </select>
+
+    <br><br>
+
+    <button>Jetzt bezahlen</button>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+let cart = [];
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    updateCart();
+}
+
+function updateCart() {
+
+    let cartDiv = document.getElementById("cart");
+    cartDiv.innerHTML = "";
+
+    let total = 0;
+
+    // Items anzeigen + Summe berechnen
+    cart.forEach(item => {
+        cartDiv.innerHTML += `
+            <p>${item.name} - ${item.price.toFixed(2)} €</p>
+        `;
+        total += item.price;
+    });
+
+    // 🔥 Rabatt prüfen
+    let discountBox = document.getElementById("discount");
+    let finalTotal = total;
+
+    if (discountBox && discountBox.checked) {
+        finalTotal = total * 0.9; // 10% Rabatt
+    }
+
+    // Anzeige aktualisieren
+    document.getElementById("total").innerText = finalTotal.toFixed(2);
+}
+
+// 🔥 wichtig: Rabatt live aktualisieren
+document.addEventListener("change", function(e) {
+    if (e.target.id === "discount") {
+        updateCart();
+    }
+});
+
+</script>
+
+</script>
+
+
+<h1>✅ Bestellung erfolgreich!</h1>
+
+
+<p>Danke für deine Bestellung.</p>
+
+</body>
+</html>

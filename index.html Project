@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="text-align:center; font-family:Arial">
+
+<h1>🍔 Restaurant Menu</h1>
+
+<form>
+
+<div class="card">
+    <img src="IMG-20260202-WA0030.jpg" width="200">
+    <h3>Salmon Bowl</h3>
+    <p>10 €</p>
+    <input type="checkbox">
+</div>
+
+<div class="card">
+    <img src="IMG-20260202-WA0032.jpg" width="200">
+    <h3>Shrimp Plate</h3>
+    <p>12 €</p>
+    <input type="checkbox">
+</div>
+
+<div class="card">
+    <img src="IMG-20260202-WA0033.jpg" width="200">
+    <h3>Yogurt Dessert</h3>
+    <p>6 €</p>
+    <input type="checkbox">
+</div>
+
+<h3>Option:</h3>
+
+<input type="radio" name="option"> Eat in
+<input type="radio" name="option"> Take away
+
+<h3>Mitarbeiter Rabatt?</h3>
+
+<input type="checkbox"> Ja (10%)
+
+<br><br>
+
+<button type="submit">Bestellen</button>
+
+</form>
+
+<hr>
+
+<h1>✅ Bestellung erfolgreich!</h1>
+
+<p>Danke für deine Bestellung.</p>
+
+</body>
+</html>

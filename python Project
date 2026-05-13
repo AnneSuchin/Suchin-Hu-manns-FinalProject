@@ -1,0 +1,34 @@
+
+from Flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+menu = [
+    {"name": "Burger", "price": 8, "image": "https://via.placeholder.com/150"},
+    {"name": "Pizza", "price": 10, "image": "https://via.placeholder.com/150"},
+    {"name": "Salad", "price": 6, "image": "https://via.placeholder.com/150"}
+]
+
+@app.route('/')
+def home():
+    return render_template('index.html', menu=menu)
+
+@app.route('/order', methods=['POST'])
+def order():
+    food = request.form.getlist('food')
+    option = request.form.get('option')
+    employee = request.form.get('employee')
+
+    total = 0
+    for item in menu:
+        if item["name"] in food:
+            total += item["price"]
+
+    # Rabatt
+    if employee == "yes":
+        total = total * 0.9
+
+    return render_template('result.html', food=food, option=option, total=total)
+
+if __name__ == '__main__':
+    app.run(debug=True)

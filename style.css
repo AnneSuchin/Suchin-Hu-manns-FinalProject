@@ -1,0 +1,50 @@
+body{
+    background:#f5f5f5;
+}
+
+h3{
+    color: rgb(160, 12, 12);
+    font-size: 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+   
+}
+
+h2{
+    color:rgb(35, 31, 114);
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: bold; 
+}
+.menu-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:20px;
+    border-radius:15px;
+    display:inline-block;
+    box-shadow: 0 2px 10px gray;
+}
+
+button{
+    background:darkred;
+    color:white;
+    border:none;
+    padding: 20px 20px;
+    border: radius 20px;
+    cursor: pointer;
+}
+
+cart {
+     margin-top: 20px;
+}
+
+box {
+    margin-top: 20px;
+}
